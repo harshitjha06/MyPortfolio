@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { resumeData } from '../../data/resume';
-import { Mail, Phone, MapPin, Linkedin } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, MessageSquarePlus } from 'lucide-react';
 import profileImg from '../../assets/profile.jpg';
+import ContactModal from '../ContactModal';
 
 const Introduction = () => {
     const { name, role, location, email, mobile, linkedin } = resumeData.personalInfo;
+    const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
     return (
         <motion.div
@@ -24,9 +27,20 @@ const Introduction = () => {
             </div>
 
             <div className="text-center md:text-left space-y-4 flex-1">
-                <h2 className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-blue-500">
-                    {name}
-                </h2>
+                <div className="flex flex-col md:flex-row items-center md:items-baseline gap-4">
+                    <h2 className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-blue-500">
+                        {name}
+                    </h2>
+                    {/* Contact Me Button */}
+                    <button
+                        onClick={() => setIsContactModalOpen(true)}
+                        className="px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-full font-bold shadow-lg transform hover:scale-105 transition-all flex items-center gap-2"
+                    >
+                        <MessageSquarePlus size={18} />
+                        Contact Me
+                    </button>
+                </div>
+
                 <p className="text-xl text-gray-300">{role}</p>
 
                 <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-8">
@@ -48,8 +62,15 @@ const Introduction = () => {
                     </a>
                 </div>
             </div>
+
+            {/* Contact Modal */}
+            <ContactModal
+                isOpen={isContactModalOpen}
+                onClose={() => setIsContactModalOpen(false)}
+            />
         </motion.div>
     );
 };
+
 
 export default Introduction;
