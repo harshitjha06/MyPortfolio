@@ -194,7 +194,7 @@ const DriftingCar = () => {
                         >
                             <h3 className="text-2xl font-bold text-white mb-2">My Dream Ride</h3>
                             <p className="text-xl text-green-400 font-mono">
-                                "Help me buy this car with a new job"
+                                "I am going to buy this car, Thanks to you"
                             </p>
                             <button
                                 onClick={handleClose}
